@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EasyTranslate</title>
+    <title>Oyo Translate</title>
     <!-- Google Fonts for typography -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome for icons -->
@@ -14,15 +14,40 @@
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
 </head>
 <body class="light-mode">
+    <!-- Ambient 3D background elements -->
+    <div class="bg-3d-scene">
+        <div class="cube-3d-container cube-left">
+            <div class="cube-3d">
+                <div class="face front"></div>
+                <div class="face back"></div>
+                <div class="face right"></div>
+                <div class="face left"></div>
+                <div class="face top"></div>
+                <div class="face bottom"></div>
+            </div>
+        </div>
+        <div class="cube-3d-container cube-right">
+            <div class="cube-3d">
+                <div class="face front"></div>
+                <div class="face back"></div>
+                <div class="face right"></div>
+                <div class="face left"></div>
+                <div class="face top"></div>
+                <div class="face bottom"></div>
+            </div>
+        </div>
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+    </div>
     <div class="app-container">
         <!-- Header -->
         <header>
             <div class="brand">
                 <div class="logo">
-                    <img src="{{ url_for('static', filename='favicon.svg') }}" alt="EasyTranslate Logo" class="logo-img">
-                    <h1><span class="text-easy">Easy</span><span class="text-translate">Translate</span></h1>
+                    <img src="{{ url_for('static', filename='favicon.svg') }}" alt="Oyo Translate Logo" class="logo-img">
+                    <h1><span class="text-easy">Oyo</span><span class="text-translate">Translate</span></h1>
                 </div>
-                <div class="tagline">Easy Today, Everywhere</div>
+                <div class="tagline">Speak Freely, Translate Easily</div>
             </div>
             <button id="theme-toggle" class="icon-btn" title="Toggle Dark/Light Mode">
                 <i class="fa-solid fa-moon"></i>

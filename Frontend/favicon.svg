@@ -1,29 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
     <defs>
-        <clipPath id="roundRect">
-            <rect width="512" height="512" rx="120" />
-        </clipPath>
+        <!-- Blue Gradient for Left Page -->
+        <linearGradient id="blueGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#1d4ed8" />
+            <stop offset="100%" stop-color="#06b6d4" />
+        </linearGradient>
+        
+        <!-- Green Gradient for Right Page -->
+        <linearGradient id="greenGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#059669" />
+            <stop offset="100%" stop-color="#14b8a6" />
+        </linearGradient>
+
+        <!-- Subtle drop shadow for the whole book -->
+        <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0f172a" flood-opacity="0.18" />
+        </filter>
     </defs>
     
-    <g clip-path="url(#roundRect)">
-        <!-- Right side (Blue) -->
-        <rect width="512" height="512" fill="#4f46e5" />
+    <g filter="url(#shadow)">
+        <!-- Left Book Page (Blue) -->
+        <path d="M 256,150 C 220,115 140,75 80,95 C 60,102 50,120 50,145 L 50,370 C 50,395 60,413 80,405 C 140,385 220,405 256,435 Z" fill="url(#blueGradient)" />
         
-        <!-- Left side (Purple with wave) -->
-        <path d="M0,0 L256,0 C180,170 330,340 256,512 L0,512 Z" fill="#8b5cf6" />
+        <!-- Right Book Page (Green/Teal) -->
+        <path d="M 256,150 C 292,115 372,75 432,95 C 452,102 462,120 462,145 L 462,370 C 462,395 452,413 432,405 C 372,385 292,405 256,435 Z" fill="url(#greenGradient)" />
+
+        <!-- 3D Shading on the Inner Right Fold -->
+        <path d="M 256,150 L 256,435 C 285,410 320,400 320,400 L 320,130 C 320,130 285,120 256,150 Z" fill="#000000" opacity="0.12" />
+
+        <!-- 3D Highlight on the Left Fold Edge -->
+        <path d="M 256,150 L 256,435 C 227,410 192,400 192,400 L 192,130 C 192,130 227,120 256,150 Z" fill="#ffffff" opacity="0.08" />
     </g>
     
-    <!-- Text A -->
-    <text x="190" y="320" font-family="Arial, sans-serif" font-size="180" font-weight="bold" fill="white" text-anchor="middle">A</text>
+    <!-- White Letter 'A' on Left Page -->
+    <text x="156" y="295" font-family="'Outfit', 'Inter', 'Segoe UI', sans-serif" font-size="120" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="-1">A</text>
     
-    <!-- Text 文 -->
-    <text x="340" y="310" font-family="Arial, sans-serif" font-size="150" font-weight="bold" fill="white" text-anchor="middle">文</text>
-    
-    <!-- Top Arrow -->
-    <path d="M 180 180 C 220 130 300 130 330 180" fill="none" stroke="white" stroke-width="24" stroke-linecap="round" />
-    <path d="M 290 150 L 345 190 L 300 200 Z" fill="white" />
-    
-    <!-- Bottom Arrow -->
-    <path d="M 330 350 C 290 400 210 400 180 350" fill="none" stroke="white" stroke-width="24" stroke-linecap="round" />
-    <path d="M 220 380 L 165 340 L 210 330 Z" fill="white" />
+    <!-- White Character '文' on Right Page -->
+    <text x="356" y="285" font-family="'Outfit', 'Inter', 'Segoe UI', sans-serif" font-size="110" font-weight="700" fill="#ffffff" text-anchor="middle">文</text>
 </svg>

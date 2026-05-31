@@ -52,6 +52,7 @@ function init() {
     renderHistory();
     setupSpeechRecognition();
     updateSwapButtonState();
+    setup3DTilt();
     
     // Event Listeners
     translateBtn.addEventListener('click', handleTranslate);
@@ -167,16 +168,40 @@ async function handleTranslate() {
 function handleSwap() {
     if (sourceLangSelect.value === 'auto') return; // Cannot swap 'auto' to target
 
-    const tempLang = sourceLangSelect.value;
-    sourceLangSelect.value = targetLangSelect.value;
-    targetLangSelect.value = tempLang;
-
-    const tempText = sourceText.value;
-    sourceText.value = targetText.value;
-    targetText.value = tempText;
+    const sourcePanel = document.querySelector('.source-panel');
+    const targetPanel = document.querySelector('.target-panel');
     
-    updateCharCount();
-    updateSwapButtonState();
+    if (sourcePanel && targetPanel) {
+        sourcePanel.classList.add('swapping-left');
+        targetPanel.classList.add('swapping-right');
+    }
+
+    const tempLang = sourceLangSelect.value;
+    const tempText = sourceText.value;
+
+    // Wait for the panels to be separated at the midpoint of the animation before swapping text/langs
+    setTimeout(() => {
+        sourceLangSelect.value = targetLangSelect.value;
+        targetLangSelect.value = tempLang;
+
+        sourceText.value = targetText.value;
+        targetText.value = tempText;
+
+        updateCharCount();
+        updateSwapButtonState();
+
+        if (sourceText.value.trim()) {
+            handleTranslate();
+        }
+    }, 300);
+
+    // Remove animation classes after swap animation completes
+    setTimeout(() => {
+        if (sourcePanel && targetPanel) {
+            sourcePanel.classList.remove('swapping-left');
+            targetPanel.classList.remove('swapping-right');
+        }
+    }, 650);
 }
 
 // Update Swap Button Visual and Interaction State
@@ -385,6 +410,36 @@ function renderHistory() {
         });
         
         historyList.appendChild(li);
+    });
+}
+
+// Setup 3D Tilt Effect on the Translator Box (Desktop only)
+function setup3DTilt() {
+    const card = document.querySelector('.translator-box');
+    if (!card) return;
+
+    card.addEventListener('mousemove', (e) => {
+        if (window.innerWidth <= 800) {
+            card.style.transform = '';
+            return;
+        }
+
+        const rect = card.getBoundingClientRect();
+        const cardX = rect.left + rect.width / 2;
+        const cardY = rect.top + rect.height / 2;
+
+        const mouseX = e.clientX - cardX;
+        const mouseY = e.clientY - cardY;
+
+        // Calculate rotation based on offset from card center (max 8 degrees)
+        const rotateX = -(mouseY / (rect.height / 2)) * 8;
+        const rotateY = (mouseX / (rect.width / 2)) * 8;
+
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
     });
 }
 
