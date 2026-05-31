@@ -205,7 +205,7 @@ This project helps beginners learn:
 
 # 👨‍💻 Author
 
-Developed by Haider Ali
+Developed by Dilawar Abbas
 
 ---
 
